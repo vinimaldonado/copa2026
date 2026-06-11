@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060818">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Copa 2026">
+<meta name="description" content="Análise matemática completa da Copa do Mundo 2026 — palpites da fase de grupos à final.">
+<title>⚽ Copa do Mundo 2026 · Análise &amp; Palpites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap">
+<style>
+/* ═══ RESET ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:#060818;color:#dde4f0;
+  min-height:100dvh;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}
+img,svg{display:block}
+
+/* ═══ VARIÁVEIS ══════════════════════════════════════════════════════ */
+:root{
+  --bg:#060818;--bg2:#0b1023;--bg3:#101530;
+  --surface:rgba(255,255,255,0.035);
+  --surface2:rgba(255,255,255,0.065);
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --purple:#7c3aed;--purple2:#a855f7;
+  --blue:#2563eb;--blue2:#3b82f6;
+  --gold:#f59e0b;--gold2:#fbbf24;
+  --green:#10b981;--green2:#34d399;
+  --red:#ef4444;--red2:#f87171;
+  --pink:#ec4899;--cyan:#06b6d4;
+  --text:#dde4f0;--muted:#8892a4;--subtle:#4b5568;
+  --r:14px;--r2:10px;--r3:8px;
+  --shadow:0 4px 24px rgba(0,0,0,0.5);
+  --shadow2:0 2px 12px rgba(0,0,0,0.4);
+  --glow-purple:0 0 40px rgba(124,58,237,0.25);
+  --transition:.18s cubic-bezier(.4,0,.2,1);
+}
+
+/* ═══ SCROLLBAR ══════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+
+/* ═══ LAYOUT ══════════════════════════════════════════════════════════ */
+.page{display:flex;flex-direction:column;min-height:100dvh}
+
+/* ── HERO ────────────────────────────────────────────────────────────── */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(40px,8vw,80px) clamp(16px,5vw,64px) clamp(32px,6vw,56px);
+  background:linear-gradient(160deg,#0f0626 0%,#080f22 40%,#060818 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 80% at 15% 50%,rgba(124,58,237,0.18) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 50% at 85% 20%,rgba(6,182,212,0.1) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 60% at 70% 90%,rgba(245,158,11,0.07) 0%,transparent 55%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    90deg,transparent,transparent 120px,
+    rgba(255,255,255,0.012) 120px,rgba(255,255,255,0.012) 121px
+  ),repeating-linear-gradient(
+    0deg,transparent,transparent 120px,
+    rgba(255,255,255,0.012) 120px,rgba(255,255,255,0.012) 121px
+  );
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr}}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(168,85,247,0.8);margin-bottom:14px;
+  padding:4px 10px;border:1px solid rgba(168,85,247,0.25);border-radius:20px;
+  background:rgba(124,58,237,0.08);
+}
+.hero-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(36px,7vw,72px);
+  font-weight:700;line-height:0.95;letter-spacing:-1px;
+  margin-bottom:8px;
+}
+.hero-title .line1{
+  display:block;
+  background:linear-gradient(135deg,#fff 0%,#c4b5fd 50%,#93c5fd 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title .line2{
+  display:block;font-size:0.55em;font-weight:600;letter-spacing:2px;
+  color:rgba(255,255,255,0.4);-webkit-text-fill-color:rgba(255,255,255,0.4);
+  margin-top:4px;
+}
+.hero-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-top:14px;max-width:500px}
+
+/* Métricas do hero */
+.hero-metrics{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.metric{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;padding:10px 16px;
+}
+.metric-val{font-size:22px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.metric-key{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:1px}
+
+/* Pill do campeão */
+.champion-card{
+  background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(251,191,36,0.06));
+  border:1px solid rgba(245,158,11,0.3);border-radius:16px;
+  padding:20px 24px;min-width:200px;text-align:center;
+  box-shadow:0 0 30px rgba(245,158,11,0.08);
+  position:relative;overflow:hidden;
+}
+.champion-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 80% at 50% 0%,rgba(245,158,11,0.1),transparent);
+  pointer-events:none;
+}
+.champion-card .trophy{font-size:42px;margin-bottom:8px;display:block}
+.champion-card .cc-label{
+  font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(245,158,11,0.6);margin-bottom:4px;
+}
+.champion-card .cc-name{
+  font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;
+  color:var(--gold2);display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.champion-card .cc-sub{
+  font-size:11px;color:rgba(255,255,255,0.35);margin-top:10px;padding-top:10px;
+  border-top:1px solid rgba(245,158,11,0.15);
+}
+@media(max-width:700px){.champion-card{display:none}}
+
+/* ── NAVEGAÇÃO ──────────────────────────────────────────────────────── */
+.nav-wrap{
+  position:sticky;top:0;z-index:200;
+  background:rgba(6,8,24,0.92);
+  backdrop-filter:blur(16px) saturate(1.5);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-btn{
+  flex-shrink:0;padding:0 20px;height:52px;
+  font-size:12px;font-weight:600;letter-spacing:0.5px;
+  color:var(--muted);border-bottom:2px solid transparent;
+  transition:color var(--transition),border-color var(--transition),background var(--transition);
+  white-space:nowrap;position:relative;
+}
+.nav-btn:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.nav-btn.active{color:#a78bfa;border-bottom-color:var(--purple)}
+.nav-btn .phase-badge{
+  display:inline-block;font-size:9px;font-weight:700;
+  padding:1px 5px;border-radius:4px;margin-left:4px;
+  background:rgba(124,58,237,0.2);color:#a78bfa;vertical-align:middle;
+}
+
+/* ── MAIN ───────────────────────────────────────────────────────────── */
+.main{flex:1;max-width:1200px;margin:0 auto;width:100%;padding:28px 16px 60px}
+
+/* ── SECTION HEADER ─────────────────────────────────────────────────── */
+.sec-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.sec-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.sec-title{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;color:#fff}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.sec-badge{
+  margin-left:auto;font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:6px;
+}
+
+/* ── GRUPO SELECTOR ─────────────────────────────────────────────────── */
+.grupo-selector{margin-bottom:20px}
+.grupo-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--subtle);margin-bottom:8px;
+}
+.grupo-pills{display:flex;flex-wrap:wrap;gap:6px}
+.gpill{
+  width:38px;height:38px;border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:var(--surface);font-size:13px;font-weight:800;
+  color:var(--muted);transition:all var(--transition);
+}
+.gpill:hover{border-color:rgba(124,58,237,0.4);color:var(--text)}
+.gpill.active{
+  background:linear-gradient(135deg,#6d28d9,#2563eb);
+  border-color:transparent;color:#fff;
+  box-shadow:0 0 16px rgba(124,58,237,0.4);
+}
+
+/* ── GROUP HEADER CARD ──────────────────────────────────────────────── */
+.group-card{
+  background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(37,99,235,0.07));
+  border:1px solid rgba(124,58,237,0.2);border-radius:var(--r);
+  padding:18px 20px;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.group-card::before{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,0.15),transparent 70%);
+  pointer-events:none;
+}
+.group-card .gc-label{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:#a78bfa;margin-bottom:12px;
+}
+.group-teams-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.group-teams-grid{grid-template-columns:repeat(4,1fr)}}
+
+.team-row{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.04);border-radius:var(--r2);
+  padding:10px 12px;border:1px solid rgba(255,255,255,0.06);
+  transition:border-color var(--transition);
+}
+.team-row:hover{border-color:rgba(255,255,255,0.12)}
+.team-flag{font-size:22px;flex-shrink:0}
+.team-info{min-width:0}
+.team-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team-stats{font-size:10px;color:var(--muted);margin-top:1px}
+.forca-dot{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  margin-right:4px;vertical-align:middle;
+}
+
+/* ── ROUND LABEL ────────────────────────────────────────────────────── */
+.round-header{
+  display:flex;align-items:center;gap:8px;
+  margin:18px 0 10px;
+}
+.round-line{flex:1;height:1px;background:var(--border)}
+.round-tag{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 10px;border-radius:4px;white-space:nowrap;
+  border:1px solid;
+}
+
+/* ── MATCH CARD ─────────────────────────────────────────────────────── */
+.match-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--r);padding:0;
+  margin-bottom:8px;position:relative;overflow:hidden;
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+.match-card:hover{border-color:rgba(255,255,255,0.12);box-shadow:var(--shadow2)}
+.match-accent{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:var(--r) 0 0 var(--r)}
+.match-inner{padding:14px 16px 12px 20px}
+
+.match-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.match-date{font-size:10px;color:var(--muted)}
+.match-badge{
+  font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 8px;border-radius:5px;border:1px solid;
+}
+
+.match-body{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+
+.match-team{display:flex;flex-direction:column}
+.match-team.right{align-items:flex-end;text-align:right}
+.mt-flag{font-size:28px;margin-bottom:4px;line-height:1}
+.mt-name{font-size:13px;font-weight:700;line-height:1.2}
+.mt-name.loser{opacity:0.35}
+.mt-stat{font-size:10px;color:var(--muted);margin-top:2px}
+
+.match-score{text-align:center;min-width:80px}
+.ms-digits{
+  font-family:'Oswald',sans-serif;
+  font-size:36px;font-weight:700;letter-spacing:2px;
+  font-variant-numeric:tabular-nums;line-height:1;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.ms-sep{font-size:24px;opacity:0.3;margin:0 2px;font-weight:400}
+.ms-verdict{font-size:10px;font-weight:600;margin-top:4px;text-align:center}
+.ms-pen{font-size:9px;color:var(--pink);letter-spacing:1px;margin-top:2px;font-weight:700}
+
+/* Barra de força */
+.match-bar{padding:0 16px 12px 20px}
+.bar-track{display:flex;height:3px;border-radius:3px;overflow:hidden;gap:2px}
+.bar-a{background:var(--green);opacity:.5;border-radius:3px 0 0 3px;transition:flex .3s}
+.bar-gap{width:3px;background:rgba(255,255,255,0.06);flex-shrink:0}
+.bar-b{background:var(--red);opacity:.5;border-radius:0 3px 3px 0;transition:flex .3s}
+.bar-pcts{display:flex;justify-content:space-between;margin-top:4px}
+.bar-pct{font-size:9px}
+
+/* ── STANDINGS ──────────────────────────────────────────────────────── */
+.standings{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);margin-top:20px;
+}
+.st-head,.st-row{
+  display:grid;
+  grid-template-columns:28px 1fr 32px 36px 32px 28px 28px;
+  gap:4px;align-items:center;padding:10px 14px;
+}
+.st-head{
+  background:rgba(124,58,237,0.12);
+  font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+}
+.st-row{border-top:1px solid rgba(255,255,255,0.04);transition:background var(--transition)}
+.st-row:hover{background:rgba(255,255,255,0.025)}
+.st-center{text-align:center}
+.st-flag{font-size:18px}
+.st-tname{font-size:11px;font-weight:700}
+.st-trank{font-size:9px;color:var(--muted)}
+.st-pts{font-size:14px;font-weight:800}
+.st-num{font-size:11px;text-align:center}
+
+/* ── PHASE INFO BOX ─────────────────────────────────────────────────── */
+.phase-info{
+  padding:12px 16px;border-radius:var(--r2);margin-bottom:16px;
+  font-size:11px;color:var(--muted);line-height:1.6;
+  border:1px solid;
+}
+
+/* ── BRACKET LABEL ──────────────────────────────────────────────────── */
+.bracket-label{
+  font-size:9px;color:rgba(255,255,255,0.3);
+  padding:2px 0 4px 2px;font-style:italic;
+}
+
+/* ── FINAL STAGE ────────────────────────────────────────────────────── */
+.final-hero{
+  background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(251,191,36,0.05),rgba(245,158,11,0.08));
+  border:1px solid rgba(245,158,11,0.25);border-radius:var(--r);
+  padding:clamp(24px,5vw,48px) clamp(16px,4vw,40px);
+  text-align:center;margin-bottom:24px;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(245,158,11,0.06);
+}
+.final-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(245,158,11,0.1),transparent);
+  pointer-events:none;
+}
+.final-trophy-big{font-size:clamp(48px,8vw,80px);display:block;margin-bottom:12px;line-height:1}
+.final-event-name{
+  font-family:'Oswald',sans-serif;font-size:clamp(11px,2vw,14px);
+  font-weight:600;letter-spacing:4px;text-transform:uppercase;
+  color:rgba(245,158,11,0.65);margin-bottom:6px;
+}
+.final-venue{font-size:12px;color:var(--muted);margin-bottom:24px}
+.final-teams{
+  display:flex;justify-content:center;align-items:center;gap:clamp(24px,5vw,60px);
+  margin-bottom:24px;
+}
+.ft{text-align:center}
+.ft .flag{font-size:clamp(36px,7vw,60px);margin-bottom:8px;display:block}
+.ft .tname{font-family:'Oswald',sans-serif;font-size:clamp(14px,2.5vw,20px);font-weight:700}
+.ft .rank{font-size:10px;color:var(--muted);margin-top:3px}
+.ft-vs{font-family:'Oswald',sans-serif;font-size:clamp(20px,4vw,32px);font-weight:700;color:rgba(255,255,255,0.15)}
+
+/* Pódio */
+.podium{
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border);
+}
+.podium-row{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-top:1px solid rgba(255,255,255,0.04);
+  transition:background var(--transition);
+}
+.podium-row:first-child{border-top:none}
+.podium-row:hover{background:rgba(255,255,255,0.02)}
+.pod-pos{font-size:22px;min-width:30px;flex-shrink:0}
+.pod-flag{font-size:28px;flex-shrink:0}
+.pod-name{font-size:15px;font-weight:700}
+.pod-detail{font-size:10px;color:var(--muted);margin-top:2px}
+.pod-forca{
+  margin-left:auto;font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:5px;
+}
+
+/* ── METODOLOGIA ────────────────────────────────────────────────────── */
+.metod-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.metod-grid{grid-template-columns:repeat(2,1fr)}}
+.metod-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r2);padding:16px;
+  border-left-width:3px;border-left-style:solid;
+}
+.metod-title{font-size:12px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.metod-desc{font-size:11px;color:var(--muted);line-height:1.65}
+
+.formula-block{
+  background:var(--bg3);border:1px solid rgba(124,58,237,0.2);
+  border-radius:var(--r2);padding:16px;font-family:monospace;
+  font-size:12px;line-height:2;margin-bottom:16px;
+}
+
+.placar-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.placar-table th{
+  text-align:left;font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);padding:5px 8px;border-bottom:1px solid var(--border);
+}
+.placar-table td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.placar-table tr:last-child td{border-bottom:none}
+.placar-table tr:hover td{background:rgba(255,255,255,0.02)}
+
+/* ── FOOTER ─────────────────────────────────────────────────────────── */
+.footer{
+  text-align:center;padding:24px 16px;
+  border-top:1px solid var(--border);
+  font-size:10px;color:var(--subtle);line-height:1.8;
+}
+
+/* ── UTILS ──────────────────────────────────────────────────────────── */
+.hidden{display:none!important}
+.tag{
+  display:inline-block;font-size:9px;font-weight:700;
+  padding:2px 6px;border-radius:4px;letter-spacing:.5px;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <header class="hero" id="hero"></header>
+  <nav class="nav-wrap"><div class="nav-inner" id="nav"></div></nav>
+  <div style="max-width:1200px;margin:0 auto;width:100%;padding:0 16px">
+    <main class="main" id="main" style="padding-left:0;padding-right:0"></main>
+  </div>
+  <footer class="footer">
+    Análise matemática — não é previsão oficial ·
+    Fontes: Ranking FIFA jun/2026 · Eliminatórias 2021–2026 · Estatísticas Copa 2014/2018/2022<br>
+    Chaveamento oficial FIFA · Copa do Mundo 2026 · EUA, Canadá e México · 11 jun – 19 jul
+  </footer>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// DADOS
+// ═══════════════════════════════════════════════════════════════════════
+const SEL = {
+  MEX:{n:"México",         rk:15,f:68,e:"🇲🇽",g:"A"},
+  RSA:{n:"África do Sul",  rk:72,f:34,e:"🇿🇦",g:"A"},
+  KOR:{n:"Coreia do Sul",  rk:24,f:58,e:"🇰🇷",g:"A"},
+  CZE:{n:"Rep. Tcheca",    rk:36,f:52,e:"🇨🇿",g:"A"},
+  CAN:{n:"Canadá",         rk:42,f:47,e:"🇨🇦",g:"B"},
+  BIH:{n:"Bósnia e Herz.", rk:65,f:38,e:"🇧🇦",g:"B"},
+  QAT:{n:"Catar",          rk:58,f:39,e:"🇶🇦",g:"B"},
+  SUI:{n:"Suíça",          rk:18,f:64,e:"🇨🇭",g:"B"},
+  BRA:{n:"Brasil",         rk:6, f:84,e:"🇧🇷",g:"C"},
+  MAR:{n:"Marrocos",       rk:7, f:82,e:"🇲🇦",g:"C"},
+  SCO:{n:"Escócia",        rk:30,f:54,e:"🏴󠁧󠁢󠁳󠁣󠁴󠁿",g:"C"},
+  HAI:{n:"Haiti",          rk:83,f:29,e:"🇭🇹",g:"C"},
+  USA:{n:"Estados Unidos", rk:13,f:70,e:"🇺🇸",g:"D"},
+  PAR:{n:"Paraguai",       rk:48,f:44,e:"🇵🇾",g:"D"},
+  AUS:{n:"Austrália",      rk:25,f:57,e:"🇦🇺",g:"D"},
+  TUR:{n:"Turquia",        rk:22,f:62,e:"🇹🇷",g:"D"},
+  GER:{n:"Alemanha",       rk:9, f:79,e:"🇩🇪",g:"E"},
+  CUW:{n:"Curaçao",        rk:90,f:28,e:"🇨🇼",g:"E"},
+  CIV:{n:"Costa do Marfim",rk:34,f:55,e:"🇨🇮",g:"E"},
+  ECU:{n:"Equador",        rk:40,f:51,e:"🇪🇨",g:"E"},
+  NED:{n:"Holanda",        rk:8, f:80,e:"🇳🇱",g:"F"},
+  JPN:{n:"Japão",          rk:20,f:65,e:"🇯🇵",g:"F"},
+  SWE:{n:"Suécia",         rk:38,f:53,e:"🇸🇪",g:"F"},
+  TUN:{n:"Tunísia",        rk:44,f:46,e:"🇹🇳",g:"F"},
+  BEL:{n:"Bélgica",        rk:7, f:78,e:"🇧🇪",g:"G"},
+  EGY:{n:"Egito",          rk:31,f:54,e:"🇪🇬",g:"G"},
+  IRN:{n:"Irã",            rk:27,f:56,e:"🇮🇷",g:"G"},
+  NZL:{n:"Nova Zelândia",  rk:98,f:27,e:"🇳🇿",g:"G"},
+  ESP:{n:"Espanha",        rk:2, f:91,e:"🇪🇸",g:"H"},
+  CPV:{n:"Cabo Verde",     rk:76,f:33,e:"🇨🇻",g:"H"},
+  KSA:{n:"Arábia Saudita", rk:57,f:40,e:"🇸🇦",g:"H"},
+  URU:{n:"Uruguai",        rk:16,f:67,e:"🇺🇾",g:"H"},
+  FRA:{n:"França",         rk:3, f:88,e:"🇫🇷",g:"I"},
+  SEN:{n:"Senegal",        rk:23,f:60,e:"🇸🇳",g:"I"},
+  NOR:{n:"Noruega",        rk:29,f:56,e:"🇳🇴",g:"I"},
+  IRQ:{n:"Iraque",         rk:89,f:30,e:"🇮🇶",g:"I"},
+  ARG:{n:"Argentina",      rk:1, f:93,e:"🇦🇷",g:"J"},
+  ALG:{n:"Argélia",        rk:53,f:42,e:"🇩🇿",g:"J"},
+  AUT:{n:"Áustria",        rk:19,f:63,e:"🇦🇹",g:"J"},
+  JOR:{n:"Jordânia",       rk:74,f:32,e:"🇯🇴",g:"J"},
+  POR:{n:"Portugal",       rk:5, f:85,e:"🇵🇹",g:"K"},
+  COD:{n:"RD Congo",       rk:66,f:37,e:"🇨🇩",g:"K"},
+  UZB:{n:"Uzbequistão",    rk:78,f:31,e:"🇺🇿",g:"K"},
+  COL:{n:"Colômbia",       rk:12,f:72,e:"🇨🇴",g:"K"},
+  ENG:{n:"Inglaterra",     rk:4, f:87,e:"🏴󠁧󠁢󠁥󠁮󠁧󠁿",g:"L"},
+  CRO:{n:"Croácia",        rk:14,f:69,e:"🇭🇷",g:"L"},
+  GHA:{n:"Gana",           rk:61,f:39,e:"🇬🇭",g:"L"},
+  PAN:{n:"Panamá",         rk:88,f:30,e:"🇵🇦",g:"L"},
+};
+
+const GRUPOS_DEF = {
+  A:{t:["MEX","RSA","KOR","CZE"],j:[
+    {r:"1ª",a:"MEX",b:"RSA",d:"11/06"},{r:"1ª",a:"KOR",b:"CZE",d:"11/06"},
+    {r:"2ª",a:"CZE",b:"RSA",d:"18/06"},{r:"2ª",a:"MEX",b:"KOR",d:"18/06"},
+    {r:"3ª",a:"CZE",b:"MEX",d:"24/06"},{r:"3ª",a:"RSA",b:"KOR",d:"24/06"},
+  ]},
+  B:{t:["CAN","BIH","QAT","SUI"],j:[
+    {r:"1ª",a:"CAN",b:"BIH",d:"12/06"},{r:"1ª",a:"QAT",b:"SUI",d:"12/06"},
+    {r:"2ª",a:"BIH",b:"QAT",d:"17/06"},{r:"2ª",a:"SUI",b:"CAN",d:"17/06"},
+    {r:"3ª",a:"BIH",b:"SUI",d:"25/06"},{r:"3ª",a:"QAT",b:"CAN",d:"25/06"},
+  ]},
+  C:{t:["BRA","MAR","SCO","HAI"],j:[
+    {r:"1ª",a:"BRA",b:"MAR",d:"13/06"},{r:"1ª",a:"SCO",b:"HAI",d:"13/06"},
+    {r:"2ª",a:"BRA",b:"HAI",d:"19/06"},{r:"2ª",a:"MAR",b:"SCO",d:"19/06"},
+    {r:"3ª",a:"BRA",b:"SCO",d:"24/06"},{r:"3ª",a:"HAI",b:"MAR",d:"24/06"},
+  ]},
+  D:{t:["USA","PAR","AUS","TUR"],j:[
+    {r:"1ª",a:"USA",b:"PAR",d:"12/06"},{r:"1ª",a:"AUS",b:"TUR",d:"12/06"},
+    {r:"2ª",a:"TUR",b:"PAR",d:"18/06"},{r:"2ª",a:"USA",b:"AUS",d:"18/06"},
+    {r:"3ª",a:"TUR",b:"USA",d:"25/06"},{r:"3ª",a:"PAR",b:"AUS",d:"25/06"},
+  ]},
+  E:{t:["GER","CUW","CIV","ECU"],j:[
+    {r:"1ª",a:"GER",b:"CUW",d:"14/06"},{r:"1ª",a:"CIV",b:"ECU",d:"14/06"},
+    {r:"2ª",a:"CUW",b:"CIV",d:"19/06"},{r:"2ª",a:"GER",b:"ECU",d:"20/06"},
+    {r:"3ª",a:"CUW",b:"ECU",d:"25/06"},{r:"3ª",a:"CIV",b:"GER",d:"25/06"},
+  ]},
+  F:{t:["NED","JPN","SWE","TUN"],j:[
+    {r:"1ª",a:"NED",b:"JPN",d:"13/06"},{r:"1ª",a:"SWE",b:"TUN",d:"13/06"},
+    {r:"2ª",a:"TUN",b:"NED",d:"20/06"},{r:"2ª",a:"JPN",b:"SWE",d:"20/06"},
+    {r:"3ª",a:"TUN",b:"JPN",d:"26/06"},{r:"3ª",a:"SWE",b:"NED",d:"26/06"},
+  ]},
+  G:{t:["BEL","EGY","IRN","NZL"],j:[
+    {r:"1ª",a:"BEL",b:"EGY",d:"14/06"},{r:"1ª",a:"IRN",b:"NZL",d:"14/06"},
+    {r:"2ª",a:"NZL",b:"EGY",d:"20/06"},{r:"2ª",a:"BEL",b:"IRN",d:"20/06"},
+    {r:"3ª",a:"NZL",b:"BEL",d:"26/06"},{r:"3ª",a:"EGY",b:"IRN",d:"26/06"},
+  ]},
+  H:{t:["ESP","CPV","KSA","URU"],j:[
+    {r:"1ª",a:"ESP",b:"CPV",d:"15/06"},{r:"1ª",a:"KSA",b:"URU",d:"15/06"},
+    {r:"2ª",a:"CPV",b:"KSA",d:"21/06"},{r:"2ª",a:"URU",b:"ESP",d:"21/06"},
+    {r:"3ª",a:"CPV",b:"URU",d:"26/06"},{r:"3ª",a:"KSA",b:"ESP",d:"26/06"},
+  ]},
+  I:{t:["FRA","SEN","NOR","IRQ"],j:[
+    {r:"1ª",a:"FRA",b:"SEN",d:"15/06"},{r:"1ª",a:"NOR",b:"IRQ",d:"16/06"},
+    {r:"2ª",a:"IRQ",b:"SEN",d:"21/06"},{r:"2ª",a:"FRA",b:"NOR",d:"22/06"},
+    {r:"3ª",a:"IRQ",b:"FRA",d:"26/06"},{r:"3ª",a:"SEN",b:"NOR",d:"27/06"},
+  ]},
+  J:{t:["ARG","ALG","AUT","JOR"],j:[
+    {r:"1ª",a:"ARG",b:"ALG",d:"16/06"},{r:"1ª",a:"AUT",b:"JOR",d:"16/06"},
+    {r:"2ª",a:"JOR",b:"ALG",d:"22/06"},{r:"2ª",a:"ARG",b:"AUT",d:"22/06"},
+    {r:"3ª",a:"JOR",b:"ARG",d:"27/06"},{r:"3ª",a:"ALG",b:"AUT",d:"27/06"},
+  ]},
+  K:{t:["POR","COD","UZB","COL"],j:[
+    {r:"1ª",a:"POR",b:"COD",d:"17/06"},{r:"1ª",a:"UZB",b:"COL",d:"17/06"},
+    {r:"2ª",a:"COD",b:"UZB",d:"22/06"},{r:"2ª",a:"COL",b:"POR",d:"23/06"},
+    {r:"3ª",a:"COD",b:"COL",d:"27/06"},{r:"3ª",a:"UZB",b:"POR",d:"27/06"},
+  ]},
+  L:{t:["ENG","CRO","GHA","PAN"],j:[
+    {r:"1ª",a:"ENG",b:"CRO",d:"17/06"},{r:"1ª",a:"GHA",b:"PAN",d:"18/06"},
+    {r:"2ª",a:"PAN",b:"CRO",d:"23/06"},{r:"2ª",a:"ENG",b:"GHA",d:"23/06"},
+    {r:"3ª",a:"PAN",b:"ENG",d:"27/06"},{r:"3ª",a:"CRO",b:"GHA",d:"27/06"},
+  ]},
+};
+
+// ═══════════════════════════════════════════════════════════════════════
+// LÓGICA
+// ═══════════════════════════════════════════════════════════════════════
+function calcPlacar(fA,fB,mm=false){
+  const d=fA-fB;
+  let gA,gB,label;
+  if(d>=50){gA=5;gB=0;label="Goleada"}
+  else if(d>=40){gA=4;gB=0;label="Goleada"}
+  else if(d>=30){gA=3;gB=0;label="Vitória folgada"}
+  else if(d>=20){gA=3;gB=1;label="Vitória clara"}
+  else if(d>=14){gA=2;gB=0;label="Vitória consistente"}
+  else if(d>=8){gA=2;gB=1;label="Vitória sofrida"}
+  else if(d>=4){gA=1;gB=0;label="Placar mínimo"}
+  else if(d>=1){gA=1;gB=1;label="Equilíbrio"}
+  else if(d===0){gA=0;gB=0;label="Empate"}
+  else if(d>=-3){gA=1;gB=1;label="Equilíbrio"}
+  else if(d>=-7){gA=0;gB=1;label="Placar mínimo"}
+  else if(d>=-13){gA=1;gB=2;label="Vitória sofrida"}
+  else if(d>=-19){gA=0;gB=2;label="Vitória consistente"}
+  else if(d>=-29){gA=1;gB=3;label="Vitória clara"}
+  else if(d>=-39){gA=0;gB=3;label="Vitória folgada"}
+  else if(d>=-49){gA=0;gB=4;label="Goleada"}
+  else{gA=0;gB=5;label="Goleada"}
+  let pen=null;
+  if(mm&&gA===gB){pen=fA>=fB?"A":"B";label="Pênaltis"}
+  const v=mm?(gA>gB?"A":gB>gA?"B":pen):(gA>gB?"A":gB>gA?"B":null);
+  return{gA,gB,label,pen,v};
+}
+
+function classificaGrupo(gId){
+  const g=GRUPOS_DEF[gId];
+  const tab={};
+  g.t.forEach(t=>{tab[t]={pts:0,gp:0,gc:0,sg:0,j:0}});
+  g.j.forEach(({a,b})=>{
+    const{gA,gB}=calcPlacar(SEL[a].f,SEL[b].f);
+    tab[a].gp+=gA;tab[a].gc+=gB;tab[a].sg+=gA-gB;tab[a].j++;
+    tab[b].gp+=gB;tab[b].gc+=gA;tab[b].sg+=gB-gA;tab[b].j++;
+    if(gA>gB)tab[a].pts+=3;
+    else if(gA===gB){tab[a].pts++;tab[b].pts++;}
+    else tab[b].pts+=3;
+  });
+  return Object.entries(tab)
+    .sort((x,y)=>y[1].pts-x[1].pts||y[1].sg-x[1].sg||y[1].gp-x[1].gp)
+    .map(([id,s])=>({id,...s}));
+}
+
+function projetaTorneio(){
+  const clas={};
+  Object.keys(GRUPOS_DEF).forEach(g=>{clas[g]=classificaGrupo(g)});
+  const p1=g=>clas[g][0].id;
+  const p2=g=>clas[g][1].id;
+  const terceiros=Object.keys(GRUPOS_DEF)
+    .map(g=>({id:clas[g][2].id,...clas[g][2],grp:g}))
+    .sort((a,b)=>b.pts-a.pts||b.sg-a.sg||b.gp-a.gp);
+  const top8t=terceiros.slice(0,8);
+  const pools={
+    J4:["A","B","C","D","F"],J5:["C","D","F","G","H"],
+    J7:["C","E","F","H","I"],J8:["B","E","F","I","J"],
+    J9b:["E","F","G","I","J"],J13:["A","E","H","I","J"],
+    J15:["D","E","I","J","L"],J12:["E","H","I","J","K"],
+  };
+  const assign3=(key)=>{
+    const pool=pools[key];
+    const cand=top8t.filter(t=>pool.includes(t.grp)&&!t._used);
+    if(cand.length){cand[0]._used=true;return cand[0].id;}
+    return top8t.find(t=>pool.includes(t.grp))?.id||top8t[0].id;
+  };
+  const j16=[
+    {id:"J1", d:"28/jun",loc:"Los Angeles",       a:p2("A"),   b:p2("B")},
+    {id:"J2", d:"29/jun",loc:"Houston",            a:p1("C"),   b:p2("F")},
+    {id:"J3", d:"29/jun",loc:"Monterrey",          a:p2("C"),   b:p1("F")},
+    {id:"J4", d:"29/jun",loc:"Boston",             a:p1("E"),   b:assign3("J4")},
+    {id:"J5", d:"30/jun",loc:"Nova York/NJ",       a:p1("I"),   b:assign3("J5")},
+    {id:"J6", d:"30/jun",loc:"Dallas",             a:p2("E"),   b:p2("I")},
+    {id:"J7", d:"30/jun",loc:"Cidade do México",   a:p1("A"),   b:assign3("J7")},
+    {id:"J8", d:"01/jul",loc:"San Francisco",      a:p1("D"),   b:assign3("J8")},
+    {id:"J9", d:"02/jul",loc:"Vancouver",          a:p1("B"),   b:assign3("J9b")},
+    {id:"J10",d:"02/jul",loc:"Los Angeles",        a:p1("H"),   b:p2("J")},
+    {id:"J11",d:"02/jul",loc:"Toronto",            a:p2("K"),   b:p2("L")},
+    {id:"J12",d:"01/jul",loc:"Atlanta",            a:p1("L"),   b:assign3("J12")},
+    {id:"J13",d:"01/jul",loc:"Seattle",            a:p1("G"),   b:assign3("J13")},
+    {id:"J14",d:"03/jul",loc:"Miami",              a:p1("J"),   b:p2("H")},
+    {id:"J15",d:"03/jul",loc:"Kansas City",        a:p1("K"),   b:assign3("J15")},
+    {id:"J16",d:"03/jul",loc:"Dallas",             a:p2("D"),   b:p2("G")},
+  ];
+  const vJ={};
+  j16.forEach(j=>{const{v}=calcPlacar(SEL[j.a].f,SEL[j.b].f,true);vJ[j.id]=v==="A"?j.a:j.b});
+  const oitavas=[
+    {id:"O1",d:"04/jul",a:vJ["J2"], b:vJ["J6"]},
+    {id:"O2",d:"04/jul",a:vJ["J1"], b:vJ["J5"]},
+    {id:"O3",d:"05/jul",a:vJ["J3"], b:vJ["J4"]},
+    {id:"O4",d:"05/jul",a:vJ["J7"], b:vJ["J8"]},
+    {id:"O5",d:"06/jul",a:vJ["J10"],b:vJ["J14"]},
+    {id:"O6",d:"06/jul",a:vJ["J9"], b:vJ["J13"]},
+    {id:"O7",d:"07/jul",a:vJ["J11"],b:vJ["J12"]},
+    {id:"O8",d:"07/jul",a:vJ["J15"],b:vJ["J16"]},
+  ];
+  const vO={};
+  oitavas.forEach(o=>{const{v}=calcPlacar(SEL[o.a].f,SEL[o.b].f,true);vO[o.id]=v==="A"?o.a:o.b});
+  const quartas=[
+    {id:"Q1",d:"09/jul",a:vO["O1"],b:vO["O2"]},
+    {id:"Q2",d:"09/jul",a:vO["O3"],b:vO["O4"]},
+    {id:"Q3",d:"10/jul",a:vO["O5"],b:vO["O6"]},
+    {id:"Q4",d:"11/jul",a:vO["O7"],b:vO["O8"]},
+  ];
+  const vQ={};
+  quartas.forEach(q=>{const{v}=calcPlacar(SEL[q.a].f,SEL[q.b].f,true);vQ[q.id]=v==="A"?q.a:q.b});
+  const semis=[
+    {id:"SF1",d:"14/jul",loc:"MetLife, NJ",  a:vQ["Q1"],b:vQ["Q2"]},
+    {id:"SF2",d:"15/jul",loc:"AT&T, Dallas", a:vQ["Q3"],b:vQ["Q4"]},
+  ];
+  const vSF={};
+  semis.forEach(s=>{const{v}=calcPlacar(SEL[s.a].f,SEL[s.b].f,true);vSF[s.id]=v==="A"?s.a:s.b});
+  const perd={SF1:semis[0].a===vSF["SF1"]?semis[0].b:semis[0].a,SF2:semis[1].a===vSF["SF2"]?semis[1].b:semis[1].a};
+  const tLugar={d:"18/jul",loc:"Hard Rock, Miami",a:perd.SF1,b:perd.SF2};
+  const finalJ ={d:"19/jul",loc:"MetLife, NJ",     a:vSF["SF1"],b:vSF["SF2"]};
+  const{v:vFin}=calcPlacar(SEL[finalJ.a].f,SEL[finalJ.b].f,true);
+  const campeao=vFin==="A"?finalJ.a:finalJ.b;
+  const vice=vFin==="A"?finalJ.b:finalJ.a;
+  const{v:v3}=calcPlacar(SEL[tLugar.a].f,SEL[tLugar.b].f,true);
+  const terceiro=v3==="A"?tLugar.a:tLugar.b;
+  const quarto=v3==="A"?tLugar.b:tLugar.a;
+  return{clas,j16,vJ,oitavas,vO,quartas,vQ,semis,vSF,tLugar,finalJ,campeao,vice,terceiro,quarto};
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// HELPERS VISUAIS
+// ═══════════════════════════════════════════════════════════════════════
+function lCor(label){
+  const m={
+    "Goleada":"#10b981","Vitória folgada":"#34d399","Vitória clara":"#6ee7b7",
+    "Vitória consistente":"#f59e0b","Vitória sofrida":"#fbbf24","Placar mínimo":"#fde68a",
+    "Pênaltis":"#ec4899","Empate":"#60a5fa","Equilíbrio":"#93c5fd"
+  };
+  return m[label]||"#93c5fd";
+}
+function fCor(f){return f>=80?"#10b981":f>=65?"#06b6d4":f>=50?"#f59e0b":f>=35?"#f97316":"#ef4444"}
+
+function matchCard(a,b,date,loc,mm=true){
+  if(!a||!b)return"";
+  const sa=SEL[a],sb=SEL[b];
+  const{gA,gB,label,pen,v}=calcPlacar(sa.f,sb.f,mm);
+  const cor=lCor(label);
+  const win=v==="A"?a:v==="B"?b:null;
+  const pctA=Math.round(sa.f/(sa.f+sb.f)*100);
+  const dateStr=date+(loc?` · ${loc}`:"");
+  return `
+<div class="match-card">
+  <div class="match-accent" style="background:${cor}"></div>
+  <div class="match-inner">
+    <div class="match-meta">
+      <span class="match-date">📅 ${dateStr}</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <span class="match-badge" style="background:${cor}18;color:${cor};border-color:${cor}30">${label}</span>
+        ${pen?`<span style="font-size:9px;color:#ec4899;font-weight:700">🥅 PÊNALTIS</span>`:""}
+      </div>
+    </div>
+    <div class="match-body">
+      <div class="match-team">
+        <div class="mt-flag">${sa.e}</div>
+        <div class="mt-name${win&&win!==a?" loser":""}">${sa.n}</div>
+        <div class="mt-stat">⚡ ${sa.f} · #${sa.rk} FIFA</div>
+      </div>
+      <div class="match-score">
+        <div class="ms-digits" style="color:${pen?"#ec4899":"#fff"}">
+          ${gA}<span class="ms-sep">–</span>${gB}
+        </div>
+        ${pen?`<div class="ms-pen">pênaltis</div>`:""}
+        <div class="ms-verdict" style="color:${cor}">
+          ${win?SEL[win].n+" vence":"Empate"}
+        </div>
+      </div>
+      <div class="match-team right">
+        <div class="mt-flag">${sb.e}</div>
+        <div class="mt-name${win&&win!==b?" loser":""}">${sb.n}</div>
+        <div class="mt-stat">#${sb.rk} FIFA · ⚡ ${sb.f}</div>
+      </div>
+    </div>
+  </div>
+  <div class="match-bar">
+    <div class="bar-track">
+      <div class="bar-a" style="flex:${sa.f}"></div>
+      <div class="bar-gap"></div>
+      <div class="bar-b" style="flex:${sb.f}"></div>
+    </div>
+    <div class="bar-pcts">
+      <span class="bar-pct" style="color:#10b98155">${pctA}% dominância</span>
+      <span class="bar-pct" style="color:#ef444455">${100-pctA}% dominância</span>
+    </div>
+  </div>
+</div>`;
+}
+
+function roundHdr(txt,cor){
+  return`<div class="round-header">
+    <div class="round-line"></div>
+    <span class="round-tag" style="color:${cor};border-color:${cor}40;background:${cor}12">${txt}</span>
+    <div class="round-line"></div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════════════════════
+const TOR=projetaTorneio();
+let phase="grupos",group="C";
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDER HERO
+// ═══════════════════════════════════════════════════════════════════════
+function renderHero(){
+  const{campeao,terceiro}=TOR;
+  document.getElementById("hero").innerHTML=`
+<div class="hero-inner">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">⚽ Análise Matemática · FIFA 2026</div>
+      <h1 class="hero-title">
+        <span class="line1">Copa do Mundo<br>2026</span>
+        <span class="line2">EUA · Canadá · México · 11 jun – 19 jul</span>
+      </h1>
+      <p class="hero-sub">
+        Palpites calculados com ranking FIFA, desempenho 2021–2026 e padrão histórico de gols das últimas três Copas (média 2,62 gols/jogo). Chaveamento oficial FIFA da fase de grupos à final.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div><div class="metric-val">48</div><div class="metric-key">Seleções</div></div>
+        </div>
+        <div class="metric">
+          <div><div class="metric-val">12</div><div class="metric-key">Grupos</div></div>
+        </div>
+        <div class="metric">
+          <div><div class="metric-val">104</div><div class="metric-key">Jogos</div></div>
+        </div>
+        <div class="metric">
+          <div><div class="metric-val">2,62</div><div class="metric-key">Gols/jogo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="champion-card">
+      <span class="trophy">🏆</span>
+      <div class="cc-label">Campeão Projetado</div>
+      <div class="cc-name">${SEL[campeao].e} ${SEL[campeao].n}</div>
+      <div class="cc-sub">
+        ⚡ Score ${SEL[campeao].f} · #${SEL[campeao].rk} FIFA<br>
+        3º lugar: ${SEL[terceiro].e} ${SEL[terceiro].n}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDER NAV
+// ═══════════════════════════════════════════════════════════════════════
+const PHASES=[
+  {id:"grupos",    label:"Fase de Grupos", badge:"72 jogos"},
+  {id:"dezesseis", label:"16-avos",        badge:"16"},
+  {id:"oitavas",   label:"Oitavas",        badge:"8"},
+  {id:"quartas",   label:"Quartas",        badge:"4"},
+  {id:"semis",     label:"Semifinais",     badge:"2"},
+  {id:"final",     label:"🏆 Final",       badge:"19/jul"},
+  {id:"metod",     label:"Metodologia",    badge:""},
+];
+
+function renderNav(){
+  document.getElementById("nav").innerHTML=PHASES.map(p=>`
+    <button class="nav-btn${p.id===phase?" active":""}" data-phase="${p.id}">
+      ${p.label}${p.badge?`<span class="phase-badge">${p.badge}</span>`:""}
+    </button>`).join("");
+  document.querySelectorAll(".nav-btn").forEach(b=>{
+    b.addEventListener("click",()=>{
+      phase=b.dataset.phase;
+      renderNav();renderMain();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDERS DE FASE
+// ═══════════════════════════════════════════════════════════════════════
+
+/* ── GRUPOS ─────────────────────────────────────────────────────────── */
+function renderGrupos(){
+  const g=group;
+  const gDef=GRUPOS_DEF[g];
+  const clas=TOR.clas[g];
+
+  const pills=Object.keys(GRUPOS_DEF).map(gk=>`
+    <button class="gpill${gk===g?" active":""}" data-g="${gk}">${gk}</button>`).join("");
+
+  const teams=gDef.t.map(t=>{
+    const s=SEL[t],fc=fCor(s.f);
+    return`<div class="team-row">
+      <span class="team-flag">${s.e}</span>
+      <div class="team-info">
+        <div class="team-name">${s.n}</div>
+        <div class="team-stats">
+          <span class="forca-dot" style="background:${fc}"></span>⚡${s.f} · #${s.rk}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  const rounds=["1ª","2ª","3ª"];
+  const matchesHtml=rounds.map(r=>{
+    const jobs=gDef.j.filter(j=>j.r===r);
+    const cor=r==="1ª"?"#7c3aed":r==="2ª"?"#2563eb":"#06b6d4";
+    return roundHdr(`${r} Rodada`,cor)+jobs.map(j=>matchCard(j.a,j.b,j.d,"",false)).join("");
+  }).join("");
+
+  const posIcons=["🥇","🥈","","❌"];
+  const stRows=clas.map((e,i)=>{
+    const s=SEL[e.id];
+    const bg=i===0?"rgba(16,185,129,0.07)":i===1?"rgba(37,99,235,0.08)":"rgba(255,255,255,0.015)";
+    return`<div class="st-row" style="background:${bg}">
+      <div class="st-center" style="font-size:16px">${posIcons[i]||i+1}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="st-flag">${s.e}</span>
+        <div>
+          <div class="st-tname">${s.n}</div>
+          <div class="st-trank">⚡${s.f} · #${s.rk}</div>
+        </div>
+      </div>
+      <div class="st-num st-center" style="color:var(--muted)">${e.j}</div>
+      <div class="st-num st-pts st-center" style="color:${i<2?"#10b981":"rgba(255,255,255,0.65)"}">${e.pts}</div>
+      <div class="st-num st-center" style="color:${e.sg>0?"#10b981":e.sg<0?"#ef4444":"var(--muted)"}">
+        ${e.sg>0?"+":""}${e.sg}
+      </div>
+      <div class="st-num st-center" style="color:rgba(255,255,255,0.5)">${e.gp}</div>
+      <div class="st-num st-center" style="color:var(--muted)">${e.gc}</div>
+    </div>`;
+  }).join("");
+
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(124,58,237,0.15)">🏟️</div>
+  <div><div class="sec-title">Fase de Grupos</div><div class="sec-sub">11 – 27 de junho · 72 jogos</div></div>
+</div>
+<div class="grupo-selector">
+  <div class="grupo-label">Selecionar grupo</div>
+  <div class="grupo-pills">${pills}</div>
+</div>
+<div class="group-card">
+  <div class="gc-label">Grupo ${g}</div>
+  <div class="group-teams-grid">${teams}</div>
+</div>
+${matchesHtml}
+<div class="sec-header" style="margin-top:28px">
+  <div class="sec-icon" style="background:rgba(16,185,129,0.12)">📊</div>
+  <div><div class="sec-title">Classificação Projetada</div><div class="sec-sub">Grupo ${g}</div></div>
+</div>
+<div class="standings">
+  <div class="st-head">
+    <span>#</span><span>Seleção</span>
+    <span class="st-center">J</span><span class="st-center">Pts</span>
+    <span class="st-center">SG</span><span class="st-center">GP</span><span class="st-center">GC</span>
+  </div>
+  ${stRows}
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+  ${[["#10b981","Classificado direto"],["#2563eb","Disputa 3º melhor"],["#ef4444","Eliminado"]].map(([c,l])=>`
+  <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)">
+    <div style="width:8px;height:8px;border-radius:2px;background:${c}"></div>${l}
+  </div>`).join("")}
+</div>`;
+}
+
+/* ── 16-AVOS ────────────────────────────────────────────────────────── */
+function renderDezesseis(){
+  const{j16}=TOR;
+  const brasil=j16.filter(j=>["J2","J3"].includes(j.id));
+  const c1v3=j16.filter(j=>["J4","J5","J7","J8","J9","J12","J13","J15"].includes(j.id));
+  const c2v2=j16.filter(j=>["J1","J6","J10","J11","J14","J16"].includes(j.id));
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(245,158,11,0.12)">⚔️</div>
+  <div><div class="sec-title">16-avos de Final</div><div class="sec-sub">28 jun – 3 jul · 16 confrontos</div></div>
+</div>
+<div class="phase-info" style="background:rgba(37,99,235,0.07);border-color:rgba(37,99,235,0.2)">
+  📋 Chaveamento oficial FIFA · 1ºs e 2ºs enfrentam outros grupos · 8 melhores 3ºs colocados também avançam
+</div>
+${roundHdr("🇧🇷 Chave Brasil · 29 jun · Houston / Monterrey","#f59e0b")}
+${brasil.map(j=>matchCard(j.a,j.b,j.d,j.loc)).join("")}
+${roundHdr("1º × 3º Melhor","#a855f7")}
+${c1v3.map(j=>`<div class="bracket-label">${j.id}: ${j.loc}</div>${matchCard(j.a,j.b,j.d,"")}`).join("")}
+${roundHdr("2º × 2º e Outros","#3b82f6")}
+${c2v2.map(j=>`<div class="bracket-label">${j.id}: ${j.loc}</div>${matchCard(j.a,j.b,j.d,"")}`).join("")}`;
+}
+
+/* ── OITAVAS ────────────────────────────────────────────────────────── */
+function renderOitavas(){
+  const{oitavas}=TOR;
+  const labels={
+    O1:"🇧🇷 Brasil(1ºC) × venc(2ºE–2ºI)",O2:"venc(2ºA–2ºB) × venc(1ºI–3º)",
+    O3:"venc(2ºC–1ºF) × venc(1ºE–3º)",  O4:"venc(1ºA–3º) × venc(1ºD–3º)",
+    O5:"venc(1ºH–2ºJ) × venc(1ºJ–2ºH)", O6:"venc(1ºB–3º) × venc(1ºG–3º)",
+    O7:"venc(2ºK–2ºL) × venc(1ºL–3º)",  O8:"venc(1ºK–3º) × venc(2ºD–2ºG)",
+  };
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(168,85,247,0.12)">🏟️</div>
+  <div><div class="sec-title">Oitavas de Final</div><div class="sec-sub">4–7 de julho · 8 confrontos</div></div>
+</div>
+<div class="phase-info" style="background:rgba(124,58,237,0.07);border-color:rgba(124,58,237,0.2)">
+  🇧🇷 <strong style="color:#a78bfa">Brasil fica na Chave 1</strong> (se avançar em 1º).
+  Argentina e Espanha estão na Chave 2 — os lados só se cruzam na semifinal.
+</div>
+${roundHdr("Chave 1 · 4–5 jul · lado Brasil","#a855f7")}
+${oitavas.slice(0,4).map(o=>`<div class="bracket-label">${labels[o.id]}</div>${matchCard(o.a,o.b,o.d,"")}`).join("")}
+${roundHdr("Chave 2 · 6–7 jul · lado Argentina / Espanha","#3b82f6")}
+${oitavas.slice(4,8).map(o=>`<div class="bracket-label">${labels[o.id]}</div>${matchCard(o.a,o.b,o.d,"")}`).join("")}`;
+}
+
+/* ── QUARTAS ────────────────────────────────────────────────────────── */
+function renderQuartas(){
+  const{quartas}=TOR;
+  const labels={
+    Q1:"🇧🇷 venc(O1) × venc(O2) — Chave 1",Q2:"venc(O3) × venc(O4) — Chave 1",
+    Q3:"venc(O5) × venc(O6) — Chave 2",   Q4:"venc(O7) × venc(O8) — Chave 2",
+  };
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(6,182,212,0.12)">🎯</div>
+  <div><div class="sec-title">Quartas de Final</div><div class="sec-sub">9–11 de julho · 4 confrontos</div></div>
+</div>
+<div class="phase-info" style="background:rgba(6,182,212,0.06);border-color:rgba(6,182,212,0.2)">
+  Vencedores da Chave 1 (Q1+Q2) se enfrentam na SF1. Chave 2 (Q3+Q4) vai para SF2.
+  Os dois lados só se encontram na <strong style="color:#06b6d4">Grande Final</strong>.
+</div>
+${roundHdr("Chave 1 · 9–10 jul · lado Brasil","#a855f7")}
+${quartas.slice(0,2).map(q=>`<div class="bracket-label">${labels[q.id]}</div>${matchCard(q.a,q.b,q.d,"")}`).join("")}
+${roundHdr("Chave 2 · 10–11 jul · lado Argentina / Espanha","#3b82f6")}
+${quartas.slice(2,4).map(q=>`<div class="bracket-label">${labels[q.id]}</div>${matchCard(q.a,q.b,q.d,"")}`).join("")}`;
+}
+
+/* ── SEMIS ──────────────────────────────────────────────────────────── */
+function renderSemis(){
+  const{semis,tLugar}=TOR;
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(251,191,36,0.12)">🔥</div>
+  <div><div class="sec-title">Semifinais</div><div class="sec-sub">14–15 de julho</div></div>
+</div>
+${semis.map(s=>matchCard(s.a,s.b,s.d,s.loc)).join("")}
+<div class="sec-header" style="margin-top:24px">
+  <div class="sec-icon" style="background:rgba(239,68,68,0.1)">🥉</div>
+  <div><div class="sec-title">Disputa do 3º Lugar</div><div class="sec-sub">18 de julho · Hard Rock, Miami</div></div>
+</div>
+${matchCard(tLugar.a,tLugar.b,tLugar.d,tLugar.loc)}`;
+}
+
+/* ── FINAL ──────────────────────────────────────────────────────────── */
+function renderFinal(){
+  const{finalJ,campeao,vice,terceiro,quarto}=TOR;
+  const fa=SEL[finalJ.a],fb=SEL[finalJ.b];
+  const{gA,gB,label,pen}=calcPlacar(fa.f,fb.f,true);
+  const cor=lCor(label);
+  const podium=[
+    {pos:"🥇",id:campeao,  label:"Campeão Mundial",     bg:"rgba(245,158,11,0.08)"},
+    {pos:"🥈",id:vice,     label:"Vice-campeão",         bg:"rgba(160,160,180,0.05)"},
+    {pos:"🥉",id:terceiro, label:"3º Lugar",             bg:"rgba(180,120,60,0.05)"},
+    {pos:"4️⃣",id:quarto,  label:"4º Lugar",             bg:"rgba(255,255,255,0.02)"},
+  ];
+  return`
+<div class="final-hero">
+  <span class="final-trophy-big">🏆</span>
+  <div class="final-event-name">Grande Final · Copa do Mundo FIFA 2026</div>
+  <div class="final-venue">MetLife Stadium · East Rutherford, Nova Jersey · 82.500 lugares</div>
+  <div class="final-teams">
+    <div class="ft">
+      <span class="flag">${fa.e}</span>
+      <div class="tname">${fa.n}</div>
+      <div class="rank">⚡${fa.f} · #${fa.rk} FIFA</div>
+    </div>
+    <div class="ft-vs">×</div>
+    <div class="ft">
+      <span class="flag">${fb.e}</span>
+      <div class="tname">${fb.n}</div>
+      <div class="rank">⚡${fb.f} · #${fb.rk} FIFA</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(245,158,11,0.15)">🎯</div>
+  <div><div class="sec-title">Palpite da Final</div><div class="sec-sub">19 jul · MetLife Stadium, NJ</div></div>
+</div>
+${matchCard(finalJ.a,finalJ.b,finalJ.d,finalJ.loc)}
+
+<div class="sec-header" style="margin-top:28px">
+  <div class="sec-icon" style="background:rgba(245,158,11,0.15)">🏅</div>
+  <div><div class="sec-title">Pódio Projetado</div><div class="sec-sub">Resultado final da análise</div></div>
+</div>
+<div class="podium">
+${podium.map(p=>`
+  <div class="podium-row" style="background:${p.bg}">
+    <div class="pod-pos">${p.pos}</div>
+    <div class="pod-flag">${SEL[p.id].e}</div>
+    <div>
+      <div class="pod-name">${SEL[p.id].n}</div>
+      <div class="pod-detail">${p.label} · #${SEL[p.id].rk} FIFA</div>
+    </div>
+    <span class="pod-forca" style="background:${fCor(SEL[p.id].f)}18;color:${fCor(SEL[p.id].f)}">
+      ⚡ ${SEL[p.id].f}
+    </span>
+  </div>`).join("")}
+</div>`;
+}
+
+/* ── METODOLOGIA ────────────────────────────────────────────────────── */
+function renderMetod(){
+  return`
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(124,58,237,0.12)">🔢</div>
+  <div><div class="sec-title">Metodologia</div><div class="sec-sub">Como os palpites foram calculados</div></div>
+</div>
+
+<div class="formula-block">
+  <span style="color:#a78bfa">Score de Força (0–100)</span> =<br>
+  &nbsp;&nbsp;<span style="color:#60a5fa">40%</span> × <span style="color:#fff">Ranking FIFA jun/2026</span><br>
+  &nbsp;&nbsp;<span style="color:#fbbf24">35%</span> × <span style="color:#fff">Desempenho 2021–2026</span>
+  <span style="color:var(--muted)">(Eliminatórias + Copa cont.)</span><br>
+  &nbsp;&nbsp;<span style="color:#f97316">15%</span> × <span style="color:#fff">Histórico em Copas</span>
+  <span style="color:var(--muted)">(campanhas passadas)</span><br>
+  &nbsp;&nbsp;<span style="color:#f43f5e">10%</span> × <span style="color:#fff">Momento atual</span>
+  <span style="color:var(--muted)">(forma, lesões, tática)</span>
+</div>
+
+<div class="metod-grid">
+  ${[
+    {cor:"#60a5fa",icon:"🏅",t:"Ranking FIFA (40%)",d:"Posição oficial jun/2026. Argentina 1º (93 pts), Espanha 2º (91), França 3º (88), Inglaterra 4º (87), Portugal 5º (85), Brasil 6º (84), Marrocos 7º (82)."},
+    {cor:"#fbbf24",icon:"📈",t:"Desempenho 5 anos (35%)",d:"Aproveitamento nas eliminatórias 2021–2026 + resultados em Copa América, Euro, CAN e Copa Ásia. Marrocos (semifinal 2022), Japão (oitavas 2022) e Equador têm alto peso aqui."},
+    {cor:"#f97316",icon:"🏆",t:"Histórico em Copas (15%)",d:"Brasil (5× campeão), Argentina (3×), Alemanha (4×), França (2×), Espanha (1×). Consistência de participação e profundidade de campanhas anteriores."},
+    {cor:"#f43f5e",icon:"⚡",t:"Momento atual (10%)",d:"Forma nos últimos 6 meses pré-Copa: amistosos, lesões de titulares, evolução tática e estabilidade da comissão técnica."},
+  ].map(c=>`<div class="metod-card" style="border-left-color:${c.cor}">
+    <div class="metod-title" style="color:${c.cor}">${c.icon} ${c.t}</div>
+    <div class="metod-desc">${c.d}</div>
+  </div>`).join("")}
+</div>
+
+<div class="sec-header" style="margin-top:24px">
+  <div class="sec-icon" style="background:rgba(16,185,129,0.1)">📊</div>
+  <div><div class="sec-title">Base Histórica de Gols</div><div class="sec-sub">Últimas 3 Copas</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
+  ${[
+    {y:"Brasil 2014",m:"2,83",d:"136 gols / 48 jogos · Copa mais goleadora da era moderna"},
+    {y:"Rússia 2018",m:"2,54",d:"122 gols / 48 jogos · Maior equilíbrio defensivo"},
+    {y:"Catar 2022",m:"2,50",d:"120 gols / 48 jogos · 2×0 (11×) · ESP 7×0 CRC · ENG 6×2 IRN"},
+  ].map(c=>`<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:14px">
+    <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${c.y}</div>
+    <div style="font-size:28px;font-weight:900;color:var(--gold2);font-family:'Oswald',sans-serif">⌀ ${c.m}</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5">${c.d}</div>
+  </div>`).join("")}
+</div>
+
+<div class="sec-header">
+  <div class="sec-icon" style="background:rgba(6,182,212,0.1)">🎯</div>
+  <div><div class="sec-title">Escala de Placares</div><div class="sec-sub">Δ = diferença de Score de Força entre os times</div></div>
+</div>
+<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+  <table class="placar-table" style="width:100%">
+    <thead><tr>
+      <th>Diferença (Δ)</th><th>Placar</th><th>Tipo</th><th>Referência real</th>
+    </tr></thead>
+    <tbody>
+    ${[
+      ["Δ ≥ 50","5 – 0","Goleada histórica","Espanha 7×0 Costa Rica (2022)"],
+      ["40–49","4 – 0","Goleada expressiva","Inglaterra 6×2 Irã (2022)"],
+      ["30–39","3 – 0","Vitória folgada","Portugal 6×1 Suíça (2022)"],
+      ["20–29","3 – 1","Vitória clara","Brasil 4×1 Camarões (2014)"],
+      ["14–19","2 – 0","Vitória consistente","Placar mais frequente nas Copas"],
+      ["8–13","2 – 1","Vitória sofrida","2º placar mais frequente"],
+      ["4–7","1 – 0","Placar mínimo","9 jogos assim em 2022"],
+      ["|Δ| < 4","1 – 1","Equilíbrio","Clássico entre fortes"],
+    ].map(([d,p,t,r])=>`<tr>
+      <td style="font-family:monospace;color:var(--muted)">${d}</td>
+      <td style="font-weight:800;font-size:15px;color:#fff">${p}</td>
+      <td style="color:var(--muted)">${t}</td>
+      <td style="font-size:10px;color:var(--subtle)">${r}</td>
+    </tr>`).join("")}
+    </tbody>
+  </table>
+</div>
+<div style="margin-top:14px;padding:12px 16px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:var(--r2);font-size:11px;color:var(--muted);line-height:1.6">
+  ⚠️ Os palpites são projeções matemáticas com base em dados históricos e scores de força. Futebol tem imprevisibilidade intrínseca — qualquer resultado real pode divergir. Isso é análise, não previsão.
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// RENDER MAIN
+// ═══════════════════════════════════════════════════════════════════════
+function renderMain(){
+  const m=document.getElementById("main");
+  const renders={
+    grupos:renderGrupos,dezesseis:renderDezesseis,oitavas:renderOitavas,
+    quartas:renderQuartas,semis:renderSemis,final:renderFinal,metod:renderMetod,
+  };
+  m.innerHTML=(renders[phase]||renderGrupos)();
+  // rebind grupo pills
+  document.querySelectorAll(".gpill").forEach(b=>{
+    b.addEventListener("click",()=>{group=b.dataset.g;renderMain()});
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════
+renderHero();
+renderNav();
+renderMain();
+</script>
+</body>
+</html>
